@@ -1,0 +1,174 @@
+# ============================================================
+# HOME ENERGY AI
+# Java 25 | Spring Boot 4 | Gradle 9 | OpenCode | Docker
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. JAVA / GRADLE
+# ------------------------------------------------------------
+
+.gradle/
+build/
+out/
+
+*.class
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Gradle Wrapper: debe versionarse
+# gradle/wrapper/gradle-wrapper.jar
+# gradle/wrapper/gradle-wrapper.properties
+
+
+# ------------------------------------------------------------
+# 2. WINDOWS / IDE
+# ------------------------------------------------------------
+
+.idea/
+*.iml
+
+.classpath
+.project
+.settings/
+.factorypath
+
+.vscode/*
+!.vscode/extensions.json
+
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+*.swp
+*.swo
+*~
+
+
+# ------------------------------------------------------------
+# 3. SECRETOS Y CREDENCIALES
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+**/secrets/
+**/credentials/
+
+# Configuracion privada de Spring Boot
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+
+**/application-secrets.yml
+**/application-secrets.yaml
+**/application-secrets.properties
+
+
+# ------------------------------------------------------------
+# 4. HOME ASSISTANT
+# ------------------------------------------------------------
+
+# Inventario real de entidades
+/entities.yaml
+
+# Documento con datos de la instalacion domestica
+/docs/ha-entities.md
+
+# Copias locales de configuracion
+/homeassistant-config/
+/ha-config/
+
+# Backups
+*.backup
+
+
+# ------------------------------------------------------------
+# 5. OPENCODE
+# ------------------------------------------------------------
+
+# Estado temporal
+.opencode/cache/
+.opencode/logs/
+.opencode/tmp/
+.opencode/sessions/
+
+# Configuracion local privada
+/opencode.local.json
+/opencode.local.jsonc
+
+# NO IGNORAR:
+# .opencode/agents/
+# .opencode/skills/
+# .opencode/commands/
+# AGENTS.md
+
+
+# ------------------------------------------------------------
+# 6. INFORMES Y VALIDACIONES
+# ------------------------------------------------------------
+
+# Logs generados por el harness
+/docs/sdlc/reports/*.log
+
+# Informes Markdown: versionados
+# docs/sdlc/reports/*.md
+
+# Resultados de pruebas
+**/build/test-results/
+**/build/reports/
+
+coverage/
+.pytest_cache/
+
+
+# ------------------------------------------------------------
+# 7. PYTHON - VALIDADOR DEL HARNESS
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+
+# ------------------------------------------------------------
+# 8. DOCKER
+# ------------------------------------------------------------
+
+/docker-data/
+/volumes/
+
+docker-compose.override.yml
+docker-compose.override.yaml
+
+compose.override.yml
+compose.override.yaml
+
+
+# ------------------------------------------------------------
+# 9. ARCHIVOS TEMPORALES
+# ------------------------------------------------------------
+
+*.tmp
+*.bak
+*.orig
+
+/tmp/
+/temp/
+/logs/
+
+
+# ------------------------------------------------------------
+# 10. CONFIGURACION SENSIBLE DE OPENCODE
+# ------------------------------------------------------------

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "default_agent": "orchestrator",
+  "instructions": ["docs/sdlc/project-context.md"],
+
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "./gradlew *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+
+    // --- Secretos: ningún agente debe leer credenciales versionadas o locales ---
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*.p12", "effect": "deny" },
+    { "action": "read", "resource": "*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "*.jks", "effect": "deny" },
+    { "action": "read", "resource": "*.keystore", "effect": "deny" },
+    { "action": "read", "resource": "secrets/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.ssh/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.aws/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.config/gcloud/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.kube/config", "effect": "deny" },
+    { "action": "read", "resource": "*/.docker/config.json", "effect": "deny" },
+    { "action": "read", "resource": "*/.local/share/opencode/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.config/opencode/*", "effect": "deny" },
+    { "action": "shell", "resource": "*.env*", "effect": "deny" },
+    { "action": "shell", "resource": "*id_rsa*", "effect": "deny" },
+    { "action": "shell", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "shell", "resource": "*.pem*", "effect": "deny" },
+    { "action": "shell", "resource": "*.key*", "effect": "deny" },
+    { "action": "shell", "resource": "*secrets/*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.ssh/*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.aws/*", "effect": "deny" },
+    { "action": "shell", "resource": "*auth.json*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.docker/config.json*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.kube/config*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.local/share/opencode/*", "effect": "deny" },
+    { "action": "shell", "resource": "*/.config/opencode/*", "effect": "deny" },
+
+    // --- Home Assistant: lectura permitida; cualquier escritura exige autorización ---
+    // Los especialistas (ver agentes) solo conservan las tres lecturas de abajo.
+    { "action": "homeassistant_*", "resource": "*", "effect": "ask" },
+    { "action": "homeassistant_homeassistant__GetLiveContext", "resource": "*", "effect": "allow" },
+    { "action": "homeassistant_llm__GetDateTime", "resource": "*", "effect": "allow" },
+    { "action": "homeassistant_todo__get_items", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*8123*", "effect": "ask" },
+    { "action": "shell", "resource": "*myqnapcloud*", "effect": "ask" },
+    { "action": "shell", "resource": "*api/mcp/assist*", "effect": "ask" },
+
+    // --- Publicación y despliegue: siempre autorización humana explícita ---
+    { "action": "shell", "resource": "./gradlew *publish*", "effect": "ask" },
+    { "action": "shell", "resource": "./gradlew publish*", "effect": "ask" },
+    { "action": "shell", "resource": "gradle *publish*", "effect": "ask" },
+    { "action": "shell", "resource": "gradle publish*", "effect": "ask" },
+    { "action": "shell", "resource": "docker push *", "effect": "ask" },
+    { "action": "shell", "resource": "docker compose up *", "effect": "ask" },
+    { "action": "shell", "resource": "docker stack deploy *", "effect": "ask" },
+    { "action": "shell", "resource": "kubectl apply *", "effect": "ask" },
+    { "action": "shell", "resource": "helm upgrade *", "effect": "ask" },
+    { "action": "shell", "resource": "helm install *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "gh release create *", "effect": "ask" },
+    { "action": "shell", "resource": "gh repo *", "effect": "ask" },
+    { "action": "shell", "resource": "npm publish *", "effect": "ask" },
+
+    // --- Borrado y operaciones destructivas: siempre autorización humana ---
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "del *", "effect": "ask" },
+    { "action": "shell", "resource": "erase *", "effect": "ask" },
+    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "rd *", "effect": "ask" },
+    { "action": "shell", "resource": "Remove-Item *", "effect": "ask" },
+    { "action": "shell", "resource": "git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "ask" },
+    { "action": "shell", "resource": "git branch -D *", "effect": "ask" },
+    { "action": "shell", "resource": "docker system prune *", "effect": "ask" },
+    { "action": "shell", "resource": "docker volume rm *", "effect": "ask" },
+    { "action": "shell", "resource": "docker rm *", "effect": "ask" },
+    { "action": "shell", "resource": "docker rmi *", "effect": "ask" },
+    { "action": "shell", "resource": "kubectl delete *", "effect": "ask" },
+
+    // --- Acceso fuera del workspace: preguntar por defecto ---
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ],
+  "mcp": {
+    "servers": {
+      "homeassistant": {
+        "type": "remote",
+        "url": "{env:HOMEASSISTANT_MCP_URL}"
+      }
+    }
+  }
+}
